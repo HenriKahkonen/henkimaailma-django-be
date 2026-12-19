@@ -66,8 +66,6 @@ BACKUP_MODELS = [
     ArticleTranslation,
     ChangelogEntry,
     ChangelogEntryTranslation,
-    ViewCount,
-    ViewEvent,
     GenericPage
 ]
 
