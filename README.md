@@ -2,7 +2,11 @@
 A Python Django backend for my personal homepage Henkimaailma.
 For the frontend code, see [here](https://github.com/HenriKahkonen/henkimaailma-ts)
 
-## Installation for local development:
+## Installation:
+
+This section covers installing either locally for development or pulling the backend image to an deployed machine.
+
+### Installation for local development:
 
 #### 1. Make sure Docker is installed on the system.
 
@@ -14,6 +18,7 @@ python -m venv venv
 source venv/bin/activate # or: source venv/bin/activate.fish if using fish terminal
 pip install -r requirements.txt
 ```
+
 #### 3. Define environment variables for the database
 At the project root there is a template .env that you can use to define a local postgresql configuration as well as a deployed database connection. 
 
@@ -50,6 +55,8 @@ In your web browser navigate to http://127.0.0.1:8080/admin
 
 #### 8. (Optional): migrate data
 
+**Note: This is a bit janky way of importing and exporting data in a JSON format. A more preferable way to migrate data is to use postgresql dumps and restores.**
+
 The backend supports exporting and importing backups of data, when manual backups are set to be allowed by setting the .env variable BACKUPS_ENABLED to True. If you wish to import data from a deployed Database, 
 
 1. SSH into the deployed instance, set the .env variable to True and then 
@@ -64,3 +71,7 @@ To fix, replace the placeholder strings with your actual database DB_NAME and DB
 ```
 docker compose exec web python manage.py sqlsequencereset content | docker compose exec -T henkimaailma_db psql -U <YOUR_DB_USER> -d <YOUR_DB_NAME>
 ```
+
+### Installation for a deployed machine:
+
+Whereas the above local development setup uses nginx for the reverse proxying (**note: I should rewrite it so it doesn't use it since it's unnecessary for the local dev anyway**), the deployed setup uses Caddy and needs to have its environment variables and whatnot set up securely. For information on that, refer to the directory `deployed-files` in this repository for instructions and sample files.

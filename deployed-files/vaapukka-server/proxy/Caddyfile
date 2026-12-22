@@ -1,0 +1,7 @@
+home.henkimaailma.net {
+    respond "Hello, this is Vaapukka." 200
+}
+
+api.henkimaailma.net {
+    reverse_proxy henkimaailma-web:8000
+}

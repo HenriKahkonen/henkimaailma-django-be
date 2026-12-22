@@ -1,0 +1,4 @@
+NETLIFY_TOKEN="replace-this-with-your-token"
+DOMAIN="henkimaailma.net"
+SUBDOMAIN="home"
+TTL=300

@@ -1,0 +1,28 @@
+services:  
+  henkimaailma-db: 
+    image: postgres:16  
+    restart: unless-stopped  
+    environment:  
+      POSTGRES_USER: ${DB_USER}  
+      POSTGRES_PASSWORD: ${DB_PASSWORD}  
+      POSTGRES_DB: ${DB_NAME}  
+    volumes:  
+      - pgdata:/var/lib/postgresql/data  
+    networks: [henkimaailma-backend-network]  
+  
+  henkimaailma-web:  
+    image: ghcr.io/henrikahkonen/henkimaailma-django-be:latest  
+    restart: unless-stopped
+    depends_on: [henkimaailma-db]  
+    env_file: .env  
+    environment:
+      DB_HOST: henkimaailma-db  
+    networks: [henkimaailma-backend-network, vaapukka-proxy]  
+  
+volumes:
+  pgdata:  
+  
+networks:  
+  henkimaailma-backend-network:  
+  vaapukka-proxy:  
+    external: true
